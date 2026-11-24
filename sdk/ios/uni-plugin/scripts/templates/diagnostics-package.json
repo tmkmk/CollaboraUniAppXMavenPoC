@@ -1,0 +1,16 @@
+{
+  "id": "collabora-acceptance-only",
+  "displayName": "Collabora iOS acceptance diagnostics",
+  "version": "0.0.1",
+  "description": "Isolated host diagnostics; not part of the delivered plug-in",
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "client": {
+        "uni-app": { "app": { "ios": {} } },
+        "uni-app-x": { "app": { "ios": {} } }
+      }
+    }
+  }
+}

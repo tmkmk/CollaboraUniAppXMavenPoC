@@ -1,0 +1,95 @@
+<template>
+  <view class="page">
+    <input class="field" v-model="resourceBase" placeholder="HTTPS 资源前缀" />
+    <input class="field" v-model="documentPath" placeholder="DOCX file:// 或 HTTPS 地址" />
+    <input class="field" v-model="author" placeholder="修订作者" />
+    <view class="modes">
+      <button @click="mode = 'view'">查看</button>
+      <button @click="mode = 'edit'">编辑</button>
+      <button @click="mode = 'review'">修订</button>
+    </view>
+    <text class="line">模式：{{ mode }}</text>
+    <text class="line">自动验收启动：{{ autoOpenStarted ? '已触发' : '待触发' }}</text>
+    <button :disabled="busy" @click="open">打开并等待返回</button>
+    <input class="field" v-model="uploadUrl" placeholder="验收 HTTPS 上传地址" />
+    <button :disabled="busy || uploading || output.length == 0 || uploadUrl.length == 0" @click="upload('original')">上传原始 URL</button>
+    <button :disabled="busy || uploading || output.length == 0 || uploadUrl.length == 0" @click="upload('decodedUrl')">上传解码 URL</button>
+    <button :disabled="busy || uploading || output.length == 0 || uploadUrl.length == 0" @click="upload('absolutePath')">上传解码绝对路径</button>
+    <text class="line">本次上传路径：{{ uploadPath }}</text>
+    <text class="line">上传响应：{{ uploadResponse }}</text>
+    <text class="line">阶段：{{ phase }}</text>
+    <text class="line">原始返回：{{ output }}</text>
+    <text class="line">Documents 取证副本：{{ diagnostic }}</text>
+    <text class="line">错误：{{ error }}</text>
+  </view>
+</template>
+<script setup lang="uts">
+import { configureCollaboraResources, editDocument, onEngineProgress, offEngineProgress } from '@/uni_modules/mac-collabora-editor'
+import { copyOutputForAcceptance, readScenarioForAcceptance, writeResultForAcceptance } from '@/uni_modules/collabora-acceptance-only'
+const resourceBase = ref('https://gjy.gzjtjt.cn/appsource/ios/engine-0.1.14-data-v1/')
+const documentPath = ref('https://gjy.gzjtjt.cn/appsource/ios/acceptance/ios-acceptance-20261118-92c72c7d.docx')
+const author = ref('')
+const mode = ref<'view' | 'edit' | 'review'>('edit')
+const busy = ref(false)
+const uploading = ref(false)
+const uploadUrl = ref('')
+const uploadPath = ref('')
+const uploadResponse = ref('')
+const phase = ref('')
+const output = ref('')
+const diagnostic = ref('')
+const error = ref('')
+const autoOpenStarted = ref(false)
+onMounted(() => {
+  if (autoOpenStarted.value) return
+  autoOpenStarted.value = true
+  const scenario = readScenarioForAcceptance()
+  if (scenario.startsWith('ERROR:')) {
+    error.value = scenario
+    recordResult('scenario-error')
+    return
+  }
+  try {
+    const settings = JSON.parse(scenario) as UTSJSONObject
+    mode.value = (settings.getString('mode') ?? 'edit') as 'view' | 'edit' | 'review'
+    author.value = settings.getString('author') ?? ''
+    documentPath.value = settings.getString('document') ?? documentPath.value
+    uploadUrl.value = settings.getString('uploadUrl') ?? ''
+  } catch (caught) {
+    error.value = 'Scenario parse failed: ' + String(caught)
+    recordResult('scenario-error')
+    return
+  }
+  recordResult('starting')
+  setTimeout(() => { open() }, 1000)
+})
+function recordResult(stage: string): void {
+  const result = writeResultForAcceptance(stage, mode.value, output.value, diagnostic.value, error.value, uploadResponse.value)
+  if (result.startsWith('ERROR:')) console.error(result)
+}
+async function open(): Promise<void> {
+  busy.value = true; error.value = ''; output.value = ''; diagnostic.value = ''; uploadPath.value = ''; uploadResponse.value = ''
+  const listener = onEngineProgress((progress) => { phase.value = progress.phase + ' ' + progress.percent.toString() + '% ' + progress.message })
+  try {
+    configureCollaboraResources(resourceBase.value)
+    output.value = await editDocument(documentPath.value, mode.value, author.value)
+    if (output.value.length > 0) diagnostic.value = copyOutputForAcceptance(output.value)
+    recordResult(output.value.length > 0 ? 'returned-output' : 'returned-empty')
+    if (output.value.length > 0 && uploadUrl.value.length > 0) upload('absolutePath')
+  } catch (caught) { error.value = String(caught); recordResult('error') }
+  finally { offEngineProgress(listener); busy.value = false }
+}
+function upload(mode: string): void {
+  if (output.value.length == 0 || uploadUrl.value.length == 0 || uploading.value) return
+  uploadPath.value = mode == 'original' ? encodeURI('file://' + output.value) : mode == 'decodedUrl' ? 'file://' + output.value : output.value
+  uploading.value = true; uploadResponse.value = ''; error.value = ''
+  uni.uploadFile({
+    url: uploadUrl.value,
+    files: [{ name: 'file', uri: uploadPath.value } as UploadFileOptionFiles],
+    success: (result) => { uploadResponse.value = result.statusCode.toString() + ' ' + result.data; recordResult('upload-complete') },
+    fail: (caught) => { error.value = String(caught); recordResult('upload-error') },
+    complete: (_) => { uploading.value = false }
+  })
+}
+</script>
+<style>.page { padding: 24px; display: flex; flex-direction: column; } .field { border-width: 1px; border-color: #aaa; padding: 10px; margin-bottom: 16px; } .line { margin-top: 12px; } .modes { display: flex; flex-direction: row; }</style>

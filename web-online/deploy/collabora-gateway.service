@@ -1,0 +1,27 @@
+[Unit]
+Description=Collabora isolated Web gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=collabora-web
+Group=collabora-web
+WorkingDirectory=/data/collabora-online/current/gateway
+EnvironmentFile=/data/collabora-online/deploy/gateway.env
+ExecStart=/data/collabora-online/tools/node-v24.22.3-linux-x64/bin/node server.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/data/collabora-online/data
+MemoryMax=1G
+TasksMax=128
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

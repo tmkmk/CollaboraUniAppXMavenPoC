@@ -1,0 +1,35 @@
+name: collabora-web
+services:
+  engine:
+    # Imported from the verified linux/amd64 registry digest recorded in image-lock.json.
+    image: collabora-local/code:26.04.6.1.1
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "192.168.0.57:9980:9980"
+    mem_limit: 8g
+    cpus: 4
+    cap_add:
+      - MKNOD
+    environment:
+      aliasgroup1: https://oo.gzjtjt.cn:443
+      extra_params: >-
+        --o:ssl.enable=false
+        --o:ssl.termination=true
+        --o:net.service_root=/collabora
+        --o:server_name=oo.gzjtjt.cn
+        --o:admin_console.enable=false
+        --o:user_interface.mode=classic
+        --o:welcome.enable=false
+        --o:logging.level=warning
+        --o:per_document.idlesave_duration_secs=30
+        --o:per_document.autosave_duration_secs=300
+    extra_hosts:
+      - "oo.gzjtjt.cn:192.168.0.221"
+    volumes:
+      - /data/collabora-online/tools/collabora-input-barrier-overlay.js:/usr/share/coolwsd/browser/dist/bundle.js:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

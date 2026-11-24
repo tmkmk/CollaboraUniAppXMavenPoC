@@ -1,0 +1,3 @@
+// swift-tools-version: 5.9
+import PackageDescription
+let package = Package(name: "CollaboraRuntimeManager", platforms: [.iOS(.v13), .macOS(.v11)], products: [.library(name: "CollaboraRuntimeManager", targets: ["CollaboraRuntimeManager"])], dependencies: [.package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.19")], targets: [.target(name: "CollaboraRuntimeManager", dependencies: [.product(name: "ZIPFoundation", package: "ZIPFoundation")], path: "CollaboraRuntimeManager"), .testTarget(name: "ResourceTests", dependencies: ["CollaboraRuntimeManager", .product(name: "ZIPFoundation", package: "ZIPFoundation")], path: "Tests")])

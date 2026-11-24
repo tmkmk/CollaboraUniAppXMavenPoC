@@ -1,0 +1,5 @@
+﻿/* Collabora Writer mobile top bar: retain only Undo and Redo. */
+#toolbar-up > .root-container > .vertical > :not([modelid="undo"]):not([modelid="redo"]),
+#toolbar-down, #mobile-edit-button, #toolbar-hamburger,
+#main-menu, #main-menu-state { display: none !important; }
+#toolbar-mobile-back.editmode-on { display: block !important; }

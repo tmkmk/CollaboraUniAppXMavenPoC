@@ -1,0 +1,14 @@
+[Unit]
+Description=Restrict Collabora internal listeners to pub
+Requires=docker.service
+After=docker.service network-online.target
+PartOf=docker.service
+Before=collabora-gateway.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /data/collabora-online/deploy/restrict-internal-ports.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

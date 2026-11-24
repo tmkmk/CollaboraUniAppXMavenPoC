@@ -1,0 +1,870 @@
+{
+  "androidCoordinate": "io.github.tmkmk.collabora:collabora-engine:0.1.14",
+  "publishedAarMatchesSource": "not-yet-verified",
+  "upstreamCommit": "6c172ae2c9ba34bdde6a773e81449e16a2e28a6e",
+  "upstreamWorkingTree": [
+    "M android/lib/src/main/java/org/libreoffice/androidlib/COWebViewClient.java",
+    " M android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java",
+    " M browser/src/app/Socket.ts",
+    " M engine/qadevOOo/.project",
+    "?? engine/qadevOOo/bin/"
+  ],
+  "upstreamTrackedDiffSHA256": "6c28172614b8a797c730514c48d28d6952715bc6fdab0a8c012b61f0ade14c19",
+  "businessReference": [
+    {
+      "path": "uni_modules/mac-collabora-editor/utssdk/app-android/config.json",
+      "sha256": "500d09574b242b0be759c6ee179d4719c2be65142d6346dbc24fa2fd55a6dcfe",
+      "bytes": 192
+    },
+    {
+      "path": "uni_modules/mac-collabora-editor/utssdk/app-android/index.uts",
+      "sha256": "0297728305aa364f99fbe3d1a9950f19847180a41271dab07c9ec0c2da27e0fe",
+      "bytes": 28207
+    },
+    {
+      "path": "uni_modules/mac-collabora-editor/utssdk/interface.uts",
+      "sha256": "a1dfd9cfc413b599217c0ca3f539de5ed22f57ce04d86a4d326299c215b743a1",
+      "bytes": 1213
+    },
+    {
+      "path": "utils/collabora-editor.ts",
+      "sha256": "2fbf7c09703146a2341edd2c6774e804fe48ffa965f8f1c796572ad936d5cf9a",
+      "bytes": 16137
+    }
+  ],
+  "androidPatchScripts": [
+    {
+      "path": "sdk/collabora-engine/apply-save-back.py",
+      "sha256": "0451e8ddd075afb88528438d61456cd7a658281f0b5157d376c8759f8c88cdc7",
+      "bytes": 27919
+    },
+    {
+      "path": "sdk/collabora-engine/apply-unipage-options.py",
+      "sha256": "0c42cddef1f22f81cb03efbe3155ed1734172e64e42cc62d5a4eb7beec5ed56a",
+      "bytes": 13631
+    },
+    {
+      "path": "sdk/collabora-engine/make_word_patch.py",
+      "sha256": "c9961aa591caae39b1678b1f2198828637e923ae119e51c0da55759f30612bd3",
+      "bytes": 2907
+    },
+    {
+      "path": "sdk/collabora-engine/package-native-word.py",
+      "sha256": "70747716bc73fde8ea526e4a1564c3149dbea0fd3cf57a68ea3ab1c8441d5fcd",
+      "bytes": 975
+    },
+    {
+      "path": "sdk/collabora-engine/package-runtime-aar.py",
+      "sha256": "bce09df1240fc76550a176256e1be491bda40584f18a098b91efd71463069b9d",
+      "bytes": 7365
+    },
+    {
+      "path": "sdk/collabora-engine/package-runtime-resources.py",
+      "sha256": "bb1312bd1ae620848ad7f76df740b8dae20e120d83734ad225d65583e1cf7c9d",
+      "bytes": 18269
+    },
+    {
+      "path": "sdk/collabora-engine/package-unipage-aar.py",
+      "sha256": "fa6eee145215af701519412481dca3175caa57c655e7a6978d1eae5b7673fa67",
+      "bytes": 1770
+    },
+    {
+      "path": "sdk/collabora-engine/patch-file-uri-save.py",
+      "sha256": "d674862ffc37b40248efcf270b2bcab536a93fb89fbc9ac4cef89cab576fef5b",
+      "bytes": 1299
+    },
+    {
+      "path": "sdk/collabora-engine/patch-runtime-assets.py",
+      "sha256": "333fd24789bc6dfe104693c16a3154165f00e17911a058ea1fa45c90fcc223d9",
+      "bytes": 22837
+    },
+    {
+      "path": "sdk/collabora-engine/prepare-webview-assets.py",
+      "sha256": "9cbf13fe9038f6c77ff3281439fae2389caac4445b4bf7f4eceeb3fdd2e03913",
+      "bytes": 2926
+    },
+    {
+      "path": "sdk/collabora-engine/trim-runtime-aar.py",
+      "sha256": "96c59ca0f6fc63ebace4c79b9c76015551c6811c64a68ba7716315daea1334c5",
+      "bytes": 2970
+    },
+    {
+      "path": "sdk/collabora-engine/trim_word_aar.py",
+      "sha256": "5a45c4b4c9e0720f92e961445560075b8a5120c4cae0e1de55d6305da84904f8",
+      "bytes": 1755
+    }
+  ],
+  "iosSources": [
+    {
+      "path": "ios/config.h.in",
+      "sha256": "d8c175f517d6c69d0dc0da5360a35130baf1e8c7505ea1e5e64ee4767e601731",
+      "bytes": 4750
+    },
+    {
+      "path": "ios/DocumentThumbnail/Assets.xcassets/Contents.json",
+      "sha256": "73d83da8f89d57a704aa6df8b476cd9c2a22221daf3b9e949cecdd61e77f7cdc",
+      "bytes": 69
+    },
+    {
+      "path": "ios/DocumentThumbnail/Assets.xcassets/x-office-document.imageset/Contents.json",
+      "sha256": "6d82d21e30d5b789195725f07a349de1ef7816fa4ead57cff3623e3968d6780d",
+      "bytes": 251
+    },
+    {
+      "path": "ios/DocumentThumbnail/Assets.xcassets/x-office-drawing.imageset/Contents.json",
+      "sha256": "24c6b1b29ba03207b835e93d9da75d9bd07860883cd9ee00016d95dbb502d448",
+      "bytes": 250
+    },
+    {
+      "path": "ios/DocumentThumbnail/Assets.xcassets/x-office-presentation.imageset/Contents.json",
+      "sha256": "a72edcc0be511d386856755370aa4e2c5eacddb50be351de0222e0bab6001a2f",
+      "bytes": 255
+    },
+    {
+      "path": "ios/DocumentThumbnail/Assets.xcassets/x-office-spreadsheet.imageset/Contents.json",
+      "sha256": "d954749505f625c9b3d620dee3595fd78e8e4b91f17ec680a21a2c59aad95759",
+      "bytes": 254
+    },
+    {
+      "path": "ios/DocumentThumbnail/Info.plist",
+      "sha256": "baaa3432bc3bfcfbcbab49c8a5fe46c164472686016fcd42ae645f963d3093b9",
+      "bytes": 902
+    },
+    {
+      "path": "ios/DocumentThumbnail/ThumbnailProvider.swift",
+      "sha256": "a05e14b79dfbb3b8e896e7ae8bbce95a993c551c52df196d39c523c7f1bfee90",
+      "bytes": 2976
+    },
+    {
+      "path": "ios/ExportOptions/cpci.plist",
+      "sha256": "7b250b51e7aa466a17ce3b1e9db74c54c7693a49d73b7f84c292715a27d7d269",
+      "bytes": 699
+    },
+    {
+      "path": "ios/ExportOptions/release.plist",
+      "sha256": "8afe53e42777f782888968fac7b5ebe9bd8f9c7037fc7fc10146c51d3aedb085",
+      "bytes": 265
+    },
+    {
+      "path": "ios/FakeQuickLook/Info.plist.in",
+      "sha256": "3933e5bb39f0bf6ef695c3923ea5d2e711db0df69c14504820d8d78c49eff137",
+      "bytes": 1002
+    },
+    {
+      "path": "ios/FakeQuickLook/Localizable.xcstrings",
+      "sha256": "f48c8939aadfc807d8ce4a110498adcf9129306a12de34cd2f5156e727f2bc1a",
+      "bytes": 187
+    },
+    {
+      "path": "ios/FakeQuickLook/PreviewViewController.swift",
+      "sha256": "36b09cfc0f7672eaa9c41b576a3f0f25a32af5d5252b0668905e66c242c045a8",
+      "bytes": 2920
+    },
+    {
+      "path": "ios/GEN2.txt",
+      "sha256": "ad19cbf249b08c4df71a9990b18a8b980bf08ddc7fc2a4b346cc82f028f884c7",
+      "bytes": 1870
+    },
+    {
+      "path": "ios/ios.h",
+      "sha256": "5dbfb3f774404b0e6ba1a63d618d56ca6f49352032c1862f249f4fc9231a7391",
+      "bytes": 836
+    },
+    {
+      "path": "ios/ios.mm",
+      "sha256": "28a22e3b91287ecf254225e076a11519a9d9f8256452418b0bfa5a02319ce59b",
+      "bytes": 13668
+    },
+    {
+      "path": "ios/IPAExportOptions.plist",
+      "sha256": "5de1ad61371e770f62e0911685c539515d3cbc46304f00d93488aedc9f5050dc",
+      "bytes": 358
+    },
+    {
+      "path": "ios/Mobile/AppDelegate.h",
+      "sha256": "ad8e0720874bfb71b0b9375992c95aaea93cf14414083adf3d5cab3bd0048036",
+      "bytes": 585
+    },
+    {
+      "path": "ios/Mobile/AppDelegate.mm",
+      "sha256": "0a33dd78197f07c110304334be8878d9a9a2e8c9d21d3272156e8e5de9244f16",
+      "bytes": 8998
+    },
+    {
+      "path": "ios/Mobile/AppIcon_release.icon/Assets/collabora_symbol_document.png",
+      "sha256": "e3bfc7adb79e38defc947fb1594e7487372e79aa978eb062d7b0e116dc5a3af5",
+      "bytes": 10018
+    },
+    {
+      "path": "ios/Mobile/AppIcon_release.icon/Assets/collabora_symbol_fold.png",
+      "sha256": "f9d2f9accaaffd79b295c6520db3f42b9729bfb58620cb061512f8793eea8a02",
+      "bytes": 6275
+    },
+    {
+      "path": "ios/Mobile/AppIcon_release.icon/icon.json",
+      "sha256": "6e63809352e6df37b0f857c38b6429449b51f12287bf9394014c41ed0d548804",
+      "bytes": 1891
+    },
+    {
+      "path": "ios/Mobile/AppIcon_snapshot.icon/Assets/collabora_symbol_document.png",
+      "sha256": "efb40375d641cc5debb48d611bf71e6809e44c92f97d4f92163aa3a1f2c10d5b",
+      "bytes": 33343
+    },
+    {
+      "path": "ios/Mobile/AppIcon_snapshot.icon/Assets/collabora_symbol_fold.png",
+      "sha256": "f9d2f9accaaffd79b295c6520db3f42b9729bfb58620cb061512f8793eea8a02",
+      "bytes": 6275
+    },
+    {
+      "path": "ios/Mobile/AppIcon_snapshot.icon/icon.json",
+      "sha256": "6e63809352e6df37b0f857c38b6429449b51f12287bf9394014c41ed0d548804",
+      "bytes": 1891
+    },
+    {
+      "path": "ios/Mobile/Assets.xcassets/Contents.json",
+      "sha256": "73d83da8f89d57a704aa6df8b476cd9c2a22221daf3b9e949cecdd61e77f7cdc",
+      "bytes": 69
+    },
+    {
+      "path": "ios/Mobile/Assets.xcassets/Image.imageset/Contents.json",
+      "sha256": "7a0ac6435e79bfaaedffccf9af3608aa4c442e7548c774551ebfe3a49d566e37",
+      "bytes": 413
+    },
+    {
+      "path": "ios/Mobile/Base.lproj/LaunchScreen.storyboard",
+      "sha256": "0d35ccb2d929ee9dfa0873a35a68a9013fd02e06e9d572ca44a03c82cb673d9f",
+      "bytes": 1706
+    },
+    {
+      "path": "ios/Mobile/Base.lproj/Main.storyboard",
+      "sha256": "616b32b82710917c3ea46f2255515b13ff22997eab6ae3ea0d6cfa804179ea00",
+      "bytes": 11788
+    },
+    {
+      "path": "ios/Mobile/CODocument.h",
+      "sha256": "ce1adddedadd946cb80e80b8132f783e4b8d5606ec06ce3860b2858e6e0156de",
+      "bytes": 838
+    },
+    {
+      "path": "ios/Mobile/CODocument.mm",
+      "sha256": "89e8b1b7cd2de8c0edd275aedd8e6cb92084b5669bb3dc8af66a289db51ed652",
+      "bytes": 5446
+    },
+    {
+      "path": "ios/Mobile/Config.xcconfig.in",
+      "sha256": "d93824eb06f16e4fcd4bae9cafa680b126ca303792b3fa0e736ef0754a684125",
+      "bytes": 1183
+    },
+    {
+      "path": "ios/Mobile/CoolURLSchemeHandler.h",
+      "sha256": "80ab30f8f4f9aee0c3fd557cf9c0123f9918432a8011908cc23c81b322dd0ee0",
+      "bytes": 1533
+    },
+    {
+      "path": "ios/Mobile/CoolURLSchemeHandler.mm",
+      "sha256": "8343a569ba2bad060a859ff7181b36c6bfe6389c50c37bdf07ca95bb655636ec",
+      "bytes": 12275
+    },
+    {
+      "path": "ios/Mobile/DocumentBrowserViewController.h",
+      "sha256": "53a78e20234b3d3613ef9916f2d37888ff82fd1f1bdf04ef2198ea5a7bc827c9",
+      "bytes": 624
+    },
+    {
+      "path": "ios/Mobile/DocumentBrowserViewController.mm",
+      "sha256": "55542e9c95feb377d3466bb2859ce0a6776b0cee4049ea57e04e94bc1c72c89b",
+      "bytes": 5073
+    },
+    {
+      "path": "ios/Mobile/DocumentViewController.h",
+      "sha256": "d65aec6229457314678cfc10702cb99c09ced00c21a1e5e63577236c97385a6b",
+      "bytes": 776
+    },
+    {
+      "path": "ios/Mobile/DocumentViewController.mm",
+      "sha256": "e3289d0b3a0a9b79061ae9a01dbdee553eaba56c44b6075ec7c725323da52201",
+      "bytes": 33157
+    },
+    {
+      "path": "ios/Mobile/Info.plist.in",
+      "sha256": "f5853a9a618c8bf31760dfc918d375f00c086be5449ad605a3e12c059b0886c7",
+      "bytes": 27208
+    },
+    {
+      "path": "ios/Mobile/L10n.h",
+      "sha256": "324f303fdde23731085cca7aef034cc4ed86498f53093a172b4d5e79608ed369",
+      "bytes": 661
+    },
+    {
+      "path": "ios/Mobile/L10n.mm",
+      "sha256": "9f5edb2d94d4909109e5f72c25da54217d56165fe209599ee56723755be8bdc6",
+      "bytes": 929
+    },
+    {
+      "path": "ios/Mobile/main.m",
+      "sha256": "1eae756769bc678e0a2e6c11965928ee19516d3d1ce1e913b3cdbebc393b4873",
+      "bytes": 2721
+    },
+    {
+      "path": "ios/Mobile/Mobile.entitlements",
+      "sha256": "02a632367e3d97f305f16517bc80827baed9fac182c277f48f43189d82118998",
+      "bytes": 905
+    },
+    {
+      "path": "ios/Mobile/Mobile.plist",
+      "sha256": "a5a778dfbf0e440534cbcad432100a5aa11dfcf96fefc2405e475d77edc2da86",
+      "bytes": 380
+    },
+    {
+      "path": "ios/Mobile/MobileSocket.h",
+      "sha256": "17c8f52f057b857fa14a293e575dff8bcf23c6d32f30cdf685cd42bdb0bf3d05",
+      "bytes": 2006
+    },
+    {
+      "path": "ios/Mobile/MobileSocket.mm",
+      "sha256": "d3577bb938db18e8ae8e81f8a7a2a73bd76998fe2741c7a1329a979db7f82e97",
+      "bytes": 5412
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/af.lproj/Root.strings",
+      "sha256": "1c9de68ea4b40f0d45a32079a33f95b5904d92eeb06a109572733459797370d9",
+      "bytes": 150
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/am.lproj/Root.strings",
+      "sha256": "c8d4958522176d86b45f5ae568dce33a7362ddb4045265d529e382e4b9563c26",
+      "bytes": 169
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/an.lproj/Root.strings",
+      "sha256": "c649e8d4a47e1c2abbdd6a1c14a0a1c1519ef4646f793718b2e3650618382a64",
+      "bytes": 140
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ar.lproj/Root.strings",
+      "sha256": "f40e9a57e65b297a592b720c0cb076bca4085275acc9bcb68f855f5dbf1224b9",
+      "bytes": 189
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ast.lproj/Root.strings",
+      "sha256": "756b05be10346bde992e6ca6c70b0ee09802c8a046df022c60c6d2c34910f419",
+      "bytes": 175
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/az.lproj/Root.strings",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/be-Latn.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/bg.lproj/Root.strings",
+      "sha256": "54c27aaf6eea295700c71d71e3e2e0f397fab9eb577e71f1d4ad896e78a77932",
+      "bytes": 208
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/bn.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/br.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/brh.lproj/Root.strings",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/bs.lproj/Root.strings",
+      "sha256": "f2e74919e2e6d56416339365200826375130d67a9566ea1e0e67ad83f0cca247",
+      "bytes": 183
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ca.lproj/Root.strings",
+      "sha256": "b02927ac19341a55dfe90f56805a5946983e3c90b195b62fc102d083f4887ee7",
+      "bytes": 202
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/cs.lproj/Root.strings",
+      "sha256": "3fcdf4da9f47cb07ec2be434b72002065bddcc4b68c1ff9188566ca4ca6d0e52",
+      "bytes": 175
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/cy.lproj/Root.strings",
+      "sha256": "634b32a11b41ce83a61b90f33854b94f36b2355ad13f7c70635946aa10cbec68",
+      "bytes": 152
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/da.lproj/Root.strings",
+      "sha256": "eb4e86ce304bc75f1a1c14999b972048b3d2f593cae5a21dcd728ed8d83d9be7",
+      "bytes": 183
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/de.lproj/Root.strings",
+      "sha256": "ba839fd5b1a6a00fc2cb8eee936ec32801389b521de11b0b9bacbaf943893033",
+      "bytes": 185
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/dsb.lproj/Root.strings",
+      "sha256": "ab6a62b9b0adcb6ae9524d528130b75edeffbbe68cdb6d50ca70247ed005df5c",
+      "bytes": 178
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/el.lproj/Root.strings",
+      "sha256": "2c84b1476021376f940b2aec6618c49d85a962470e5c0e8c8081865f48ec62eb",
+      "bytes": 203
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en-AU.lproj/Root.strings",
+      "sha256": "f8cefb857790288f9063e1a9faaa1aa8c29005f281771439bf8dabf05b27f16b",
+      "bytes": 174
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en-CA.lproj/Root.strings",
+      "sha256": "96e96c024d26619025a8c6b90ad8ef8012efe34082b8375a41688600d4b294ee",
+      "bytes": 124
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en-GB.lproj/Root.strings",
+      "sha256": "f8cefb857790288f9063e1a9faaa1aa8c29005f281771439bf8dabf05b27f16b",
+      "bytes": 174
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en-NZ.lproj/Root.strings",
+      "sha256": "f8cefb857790288f9063e1a9faaa1aa8c29005f281771439bf8dabf05b27f16b",
+      "bytes": 174
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en-ZA.lproj/Root.strings",
+      "sha256": "f8cefb857790288f9063e1a9faaa1aa8c29005f281771439bf8dabf05b27f16b",
+      "bytes": 174
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/en.lproj/Root.strings",
+      "sha256": "cdbb4e5aef891c12b2188f2bd99a4f5a962dc69e1b0fc0dc57587fb6fef3785e",
+      "bytes": 313
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/eo.lproj/Root.strings",
+      "sha256": "a3c7b31c57446821e881ee5150e31789eb64c7d6b7733441158bae9e367bbec5",
+      "bytes": 147
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/es.lproj/Root.strings",
+      "sha256": "0066593fdb9b49581a3a3459a893aef2800b23e40585b15f65ab0096f57da011",
+      "bytes": 172
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/et.lproj/Root.strings",
+      "sha256": "6bf32954733651c34923846aa5372b0033d8ef7703393310e530a80e6a891d7d",
+      "bytes": 125
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/eu.lproj/Root.strings",
+      "sha256": "2de1347414ff4eb1c797a70e0642c6e1b28903ee95d96b3a69d8691047308ff2",
+      "bytes": 163
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/fa.lproj/Root.strings",
+      "sha256": "31a15a545a064a516fba1653fdd046a75de93f998f23426a6a32127057b69586",
+      "bytes": 161
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/fi.lproj/Root.strings",
+      "sha256": "2c3476f51d49ac33c4a1e7f41d0257cf825642c24656e1d9b1e8129b9e76646d",
+      "bytes": 165
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/fr.lproj/Root.strings",
+      "sha256": "61cc59b620498eaa8ef4d01433aaaac91c618fca930ccd7f9e57c3df2ae04107",
+      "bytes": 192
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/fy.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ga.lproj/Root.strings",
+      "sha256": "b55fa76ffa0604abe4927f28306199412b4cb40f69de8c64051751cfc172cee5",
+      "bytes": 123
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/gd.lproj/Root.strings",
+      "sha256": "adb43a3be1c9fa8bbaf36de8ae2c714b1fa5fceebc9993db1dc125fdd841d3c1",
+      "bytes": 178
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/gl.lproj/Root.strings",
+      "sha256": "cfeb5d9e5c3d1e03a4c9d25e8fec399b38cfe922e192d0d6a4f13196bb83cd56",
+      "bytes": 164
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/he.lproj/Root.strings",
+      "sha256": "5b952a28e31992c7e77f0b0117e1297d2ac5ed97c3e193aeeb00aaab8343b6a7",
+      "bytes": 175
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/hi.lproj/Root.strings",
+      "sha256": "d400d75721320a4f177148b38fa0e47d3d05f6e86439b0328f6d9edea33c005e",
+      "bytes": 107
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/hr.lproj/Root.strings",
+      "sha256": "c66bf7755a44703387a1c2576e43350b4e2f6fa7ac3fd1deab6ecd11239fb503",
+      "bytes": 174
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/hsb.lproj/Root.strings",
+      "sha256": "993beee7e30600dc5b1e42b0be6f3e9c03dcbf7763bd040307cc90ebe2f037bd",
+      "bytes": 185
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/hu.lproj/Root.strings",
+      "sha256": "eb705a94c028ca84ca1fa2e0f461a584d125dd9e791d4afd6e6fa5fe567caa1e",
+      "bytes": 178
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/hy.lproj/Root.strings",
+      "sha256": "b77e478d66693946b56b383859d0f832ec211e7ce154362d9124cd983fc79995",
+      "bytes": 183
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ia.lproj/Root.strings",
+      "sha256": "bdcedce534d63273c1a8afcdffe7ff379a980ae2eab104c72ae242af348a8051",
+      "bytes": 107
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/id.lproj/Root.strings",
+      "sha256": "3475d1c3fd055565e563d7c445b0ba163fd7cd25d396aef8280a20915928171a",
+      "bytes": 146
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/is.lproj/Root.strings",
+      "sha256": "e4036e65092fb1c20498fef7049c7aca9287404d8079ca7dfc4598cef578ca7e",
+      "bytes": 169
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/it.lproj/Root.strings",
+      "sha256": "5c411e23cfb11e92e6d00878c98dce6ee5e09216c654e8e4e0098bff86d0b496",
+      "bytes": 171
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ja.lproj/Root.strings",
+      "sha256": "061342d1e9ece4f0741a544bc388c8228605fd46b2edb84a80520e6cef7af189",
+      "bytes": 195
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/jv.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/kab.lproj/Root.strings",
+      "sha256": "250a0134179bba790009c6b6f54cb71ef3dac7841c780466cb40f295280832f2",
+      "bytes": 150
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/kn.lproj/Root.strings",
+      "sha256": "ffb69010adb744308f3fe014d78398f1ea7d22ccefc0aa142093bf9da37fe037",
+      "bytes": 118
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ko.lproj/Root.strings",
+      "sha256": "60efe0e63c54e67e605b53034e9e06242d33940f5be3a8262abd2ae512cdb93d",
+      "bytes": 142
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/lb.lproj/Root.strings",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/lo.lproj/Root.strings",
+      "sha256": "aa7790df8aa7148175b540abf5c58de7e6a348bed55e406434cab0b2d2cf0c70",
+      "bytes": 148
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ml.lproj/Root.strings",
+      "sha256": "3b0966a546303f7ff8b895e5f8fd35cdc0b4dcf5e6be829bf001a0fc57a7b885",
+      "bytes": 197
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/nb-NO.lproj/Root.strings",
+      "sha256": "f4a35ffd9ee74521e0dc73e9a10068ba34fb4170ba081237a33925151203a5b4",
+      "bytes": 186
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ne.lproj/Root.strings",
+      "sha256": "f5252494ba8b53a2c995c6b82afedc9c1c3deb6b8290f9fa23badf3473c1c917",
+      "bytes": 183
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/nl.lproj/Root.strings",
+      "sha256": "ac8a0a8bab15523921eaeaa6c1483ae5e84fc98abbcf760ae150bcf7902aeb7c",
+      "bytes": 175
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/nn.lproj/Root.strings",
+      "sha256": "eb8ff2cbc305b3ca4631cd02590a37f32a6a48fb4faa121449582fa8539050a1",
+      "bytes": 183
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/oc.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/or.lproj/Root.strings",
+      "sha256": "f9e7bd8314df938413476ba60bdf6d641f52850555378bcb71026c289e2a020e",
+      "bytes": 82
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/pl.lproj/Root.strings",
+      "sha256": "2a4673d70d232d4b9e0544c76f161b75df81aa50812510a720486f2aa54d7376",
+      "bytes": 197
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/pt-BR.lproj/Root.strings",
+      "sha256": "bf657756d0d0bfbea5b247b8107bee9aa0349552c0468f6bc0d74300da7f6bab",
+      "bytes": 194
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/pt.lproj/Root.strings",
+      "sha256": "5b639e110c05d5f518748bb468ff0a77539261e59228cee389f183b3bd280ee0",
+      "bytes": 162
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ro.lproj/Root.strings",
+      "sha256": "3223f616a4d01f19693ae4cddb638adeeb875f1432267d843789cfca8d39f068",
+      "bytes": 106
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/Root.plist.in",
+      "sha256": "af49ad7b9e165fccdec440aa0ad0880fa928666ae8e2b1615af4d9f07e5fc0aa",
+      "bytes": 1262
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ru.lproj/Root.strings",
+      "sha256": "cca07c63df692927b960b773b988d285cf6c7c27686162268c89c0107224dfd4",
+      "bytes": 224
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/si.lproj/Root.strings",
+      "sha256": "bf7e61e3777be8f298558f20ecc65b5f17b5f2d7b1c968ed7752f919077c9a69",
+      "bytes": 126
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/sk.lproj/Root.strings",
+      "sha256": "2ea26ca5d0f38f6ed16772a806541fb9ffa6bb1c5038e65cb9d163029b9a9a45",
+      "bytes": 156
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/sl.lproj/Root.strings",
+      "sha256": "bf72bf5832d156dde523e75fcbe454d4748ef55179573c1f77ed2b3acd8eefd9",
+      "bytes": 193
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/sq.lproj/Root.strings",
+      "sha256": "db7eb91a1c0210b6bc3193e805fc0bbb89804b5f3ed9f3a5925506870d74c032",
+      "bytes": 149
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/su.lproj/Root.strings",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/sv.lproj/Root.strings",
+      "sha256": "8a294a82c6650c1c684647574f499ce7ce04affd0d3bb5615673455fbbe97dd0",
+      "bytes": 181
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ta.lproj/Root.strings",
+      "sha256": "897cd29335ec77d1c22a686509545d15974c2d71908ab428f8ff18dcbc949ae7",
+      "bytes": 155
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/th.lproj/Root.strings",
+      "sha256": "633705c784363aa7789553a7292e358eb07016340f0badbc39acc66acaafc417",
+      "bytes": 186
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/tr.lproj/Root.strings",
+      "sha256": "000bd8806982626e514e7e56e5c5e2909547bcf105d5bced5e612803373db5a8",
+      "bytes": 147
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/uk.lproj/Root.strings",
+      "sha256": "1526a88460609f99c72e95697a9938c0a0c5799f668fe7807204bcba8339cf37",
+      "bytes": 234
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/ur.lproj/Root.strings",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/vi.lproj/Root.strings",
+      "sha256": "c0eb9f5b7727d9f32e4d6ae62e740b94aacb4e472315fd4082252e643a4ff6b4",
+      "bytes": 161
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/zh-Hans.lproj/Root.strings",
+      "sha256": "b8578b8ccb3ffe77f5739bf345ad1911b15bfa437279486e68c04c8cb9067cad",
+      "bytes": 163
+    },
+    {
+      "path": "ios/Mobile/Resources/Settings.bundle/zh-Hant.lproj/Root.strings",
+      "sha256": "9bfe571ebc6a007a903481b8084cddfd370878e12f8e2cce1a4a049f5d5b7f3f",
+      "bytes": 165
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.otp",
+      "sha256": "54cf24c30c5bc938d72295f8fbb30746df451c04a0902cfeb7ec507c2ae15cf2",
+      "bytes": 680
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.otp.png",
+      "sha256": "ab913010afad32b31ae6312bf9027d141d91f682fca156f97006d3841d4ea8ce",
+      "bytes": 1950
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.ots",
+      "sha256": "ae497e880e4d237c0fcc047132704f35056e46799be3fd54b9d182ac9e8fce84",
+      "bytes": 683
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.ots.png",
+      "sha256": "318db2c8c2c71af51ff4d42f3a45b7cf95873b5ba0a00ff1ed9f3a7a6d8c3287",
+      "bytes": 2443
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.ott",
+      "sha256": "ef7783091d2aa52762553b489f8d2b139e5fd20806fa7d17ce388c5c67350ad8",
+      "bytes": 1288
+    },
+    {
+      "path": "ios/Mobile/Resources/Templates/Blank.ott.png",
+      "sha256": "84db200ff5122311d1f1816eceb1a66d72f1c4f104f84d6e4640961e2f8c4d83",
+      "bytes": 2173
+    },
+    {
+      "path": "ios/Mobile/SceneDelegate.h",
+      "sha256": "3bc7fbe48e60e8b56b25aa60569d97617404000f7254ea5b7d1404fd0434310e",
+      "bytes": 612
+    },
+    {
+      "path": "ios/Mobile/SceneDelegate.mm",
+      "sha256": "be3c04c974407f8ec5c4ef62229e5e77ac91d6b3fd089ecc1064c531182cb1a9",
+      "bytes": 2882
+    },
+    {
+      "path": "ios/Mobile/TemplateCollectionViewController.h",
+      "sha256": "b80d998004659715413d0466390650746dd7f4137e3fdd32c3233138a6eff050",
+      "bytes": 800
+    },
+    {
+      "path": "ios/Mobile/TemplateCollectionViewController.mm",
+      "sha256": "54139454124dec32d226542e7af3618aaac5f52d42b03494f6303f08b17f8e20",
+      "bytes": 7989
+    },
+    {
+      "path": "ios/Mobile/TemplateSectionHeaderView.h",
+      "sha256": "781642f38035cbd13db84f1dce4e2f0590449b09fd928b5fe28f6b2ae2704a6b",
+      "bytes": 617
+    },
+    {
+      "path": "ios/Mobile/TemplateSectionHeaderView.m",
+      "sha256": "6ca4b4ac0b3046583b48e7d9524e38555c295e6c7e448b977b9b7fd4d9aca898",
+      "bytes": 551
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/.gitignore",
+      "sha256": "a75319fa1ccf9dbc11610d63dc7ffb0669c466ad015904f8e6d515c416e37207",
+      "bytes": 27
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/project.pbxproj",
+      "sha256": "f258f8ef41bb0bb0443202880870c2045af873eb4315402c2425a849db7c6056",
+      "bytes": 469833
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/xcshareddata/xcbaselines/C73BEA602E8429C4009E12D3.xcbaseline/AAACC873-7F1A-4BDE-986B-CE7B974E6637.plist",
+      "sha256": "d4d8df0eba139e587709041ebf83d6c18f849a5a11889e4482703ea641fe4b26",
+      "bytes": 2418
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/xcshareddata/xcbaselines/C73BEA602E8429C4009E12D3.xcbaseline/E70ECB15-5EF0-4E14-8FCB-A287AC0959FF.plist",
+      "sha256": "cb465483c6155b221541710f26aaebce845e14eddd9aa0cd1f9880296f12acb4",
+      "bytes": 1791
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/xcshareddata/xcbaselines/C73BEA602E8429C4009E12D3.xcbaseline/Info.plist",
+      "sha256": "b00ed9141c004009db2f3d63e60aa1b43c9f98b7894d39fedf232d6776096510",
+      "bytes": 902
+    },
+    {
+      "path": "ios/Mobile.xcodeproj/xcshareddata/xcschemes/Mobile.xcscheme",
+      "sha256": "2456fe1dbb5e63927293419846568fa26b232d1173722673d20aaf89bf10651e",
+      "bytes": 3607
+    },
+    {
+      "path": "ios/MobileUITests/Lib/Devices.swift",
+      "sha256": "6c62d4b81bb4e8b8e6393932b5be21e98ead967ebc0cb50bb3b761955c0d236e",
+      "bytes": 951
+    },
+    {
+      "path": "ios/MobileUITests/Lib/DocumentBrowser.swift",
+      "sha256": "671f0bfe5e7bf4cfa0d295cb698cad96a297fd67e435ec142115e2cb8cee81b2",
+      "bytes": 2670
+    },
+    {
+      "path": "ios/MobileUITests/Lib/Input.swift",
+      "sha256": "6b1eb193959fe06fddce10534935ce678a522b73ffbb839e451b632ddcbc6120",
+      "bytes": 1235
+    },
+    {
+      "path": "ios/MobileUITests/Lib/Launch.swift",
+      "sha256": "275e174f6b87e4a3af8d05272cbb0845b0d04a25142c258a67cfb051717842d8",
+      "bytes": 4227
+    },
+    {
+      "path": "ios/MobileUITests/Lib/Lifecycle.swift",
+      "sha256": "ba8ce787dd2390ba0a87c596e8d61227a56a408fc15ac74e32bff58fd6684d3c",
+      "bytes": 1759
+    },
+    {
+      "path": "ios/MobileUITests/Tests/LaunchTests.swift",
+      "sha256": "bb11f88093eab681c51fb01f421371687e4527b7136c4004fc2a0236f295d818",
+      "bytes": 3479
+    },
+    {
+      "path": "ios/modify_bundle_version.sh",
+      "sha256": "561cf69c44c6034c17697b4a95c073c5b4d67db85f410661661901916624c6bf",
+      "bytes": 1259
+    },
+    {
+      "path": "ios/README.md",
+      "sha256": "d835156c51957f7c3bc968884d435f29be1b883ee5476c49e8698282f3709905",
+      "bytes": 6910
+    },
+    {
+      "path": "ios/TestFakeSocket/TestFakeSocket/main.mm",
+      "sha256": "baf35cd795b2a5cda4557298aee6e59acec67e07de2cc07e3fe825474a7ff2c7",
+      "bytes": 6209
+    },
+    {
+      "path": "ios/TestFakeSocket/TestFakeSocket.xcodeproj/project.pbxproj",
+      "sha256": "1964cfa38d26f8617412cb3fff24d310597d112ae0253fb72f1afced8f566c82",
+      "bytes": 9649
+    }
+  ],
+  "note": "Source inventory only; not proof of Maven binary identity or iOS acceptance."
+}

@@ -1,0 +1,347 @@
+import { CollaboraEditorBridge } from 'CollaboraEditorSDK'
+import { UTSiOS } from 'DCloudUTSFoundation'
+import {
+  CollaboraOpenOptions,
+  CollaboraOpenMode,
+  CollaboraRuntimeProgress,
+  CollaboraRuntimeProgressPhase,
+  CollaboraRuntimeProgressCallback,
+  CollaboraEditorEvent,
+  CollaboraEditorEventCallback,
+} from '../interface.uts'
+
+const bridge = CollaboraEditorBridge.shared
+const progressListeners = new Map<string, CollaboraRuntimeProgressCallback>()
+const editorListeners = new Map<string, CollaboraEditorEventCallback>()
+let nextListenerId = 0
+let initializedBase = ''
+let initializing: Promise<void> | null = null
+let initialized = false
+let editorOpen = false
+let sessionActive = false
+let preparingDocument = false
+let nativeSessionOutstanding = false
+let resourceBaseUrl = ''
+let latestProgress: CollaboraRuntimeProgress | null = null
+
+function newId(): string {
+  nextListenerId += 1
+  return Date.now().toString() + '-' + nextListenerId.toString()
+}
+
+function emitProgress(progress: CollaboraRuntimeProgress): void {
+  latestProgress = progress
+  progressListeners.forEach((callback: CollaboraRuntimeProgressCallback) => {
+    try { callback(progress) } catch (error) { console.error('Collabora progress listener failed', error) }
+  })
+}
+
+function emitEvent(event: CollaboraEditorEvent): void {
+  const type = event.getString('type') ?? ''
+  if (type == 'ready') editorOpen = true
+  if (type == 'returned' || type == 'closed' || event.getBoolean('sessionClosed') == true) {
+    editorOpen = false
+    nativeSessionOutstanding = false
+  }
+  editorListeners.forEach((callback: CollaboraEditorEventCallback) => {
+    try { callback(event) } catch (error) { console.error('Collabora event listener failed', error) }
+  })
+}
+
+function eventFromJSON(value: string): CollaboraEditorEvent {
+  try { return JSON.parse(value) as CollaboraEditorEvent }
+  catch (error) { console.error('Collabora event JSON parse failed', error); return { type: 'error', errorMsg: '原生编辑器事件格式错误' } as CollaboraEditorEvent }
+}
+
+function normalizedBase(value: string): string {
+  const trimmed = value.trim()
+  return trimmed.endsWith('/') ? trimmed.substring(0, trimmed.length - 1) : trimmed
+}
+
+/** 业务配置层注入资源站点前缀；三参数 editDocument 不传第四参。 */
+export function configureCollaboraResources(baseUrl: string): void {
+  const normalized = normalizedBase(baseUrl)
+  if (!normalized.startsWith('https://')) {
+    resourceBaseUrl = ''
+    emitProgress({ phase: 'error', percent: 0, loadedBytes: 0, totalBytes: 0, message: '资源前缀必须使用 HTTPS' })
+    return
+  }
+  if (initializedBase.length > 0 && initializedBase != normalized) {
+    resourceBaseUrl = ''
+    emitProgress({ phase: 'error', percent: 0, loadedBytes: 0, totalBytes: 0, message: '引擎已经从其他资源地址初始化' })
+    return
+  }
+  resourceBaseUrl = normalized
+}
+
+export function onEngineProgress(callback: CollaboraRuntimeProgressCallback): string {
+  const id = newId()
+  progressListeners.set(id, callback)
+  if (latestProgress != null) {
+    try { callback(latestProgress) } catch (error) { console.error('Collabora progress listener failed', error) }
+  }
+  return id
+}
+
+export function offEngineProgress(listenerId: string): void {
+  progressListeners.delete(listenerId)
+}
+
+export function initializeEngine(baseUrl: string): Promise<void> {
+  const normalized = normalizedBase(baseUrl)
+  if (!normalized.startsWith('https://')) return new Promise<void>((resolve, reject) => { reject(new Error('resourceBaseUrl 必须使用 HTTPS')) })
+  if (initializedBase.length > 0 && initializedBase != normalized) return new Promise<void>((resolve, reject) => { reject(new Error('引擎已经从其他资源地址初始化')) })
+  if (initialized) return new Promise<void>((resolve, reject) => { resolve() })
+  if (initializing != null) return initializing
+  initializedBase = normalized
+  initializing = new Promise<void>((resolve, reject) => {
+    let completed = false
+    try { bridge.initialize(normalized,
+      (phase: string, percent: number, loadedBytes: number, totalBytes: number, message: string): void => {
+        if (completed) return
+        emitProgress({ phase: phase as CollaboraRuntimeProgressPhase, percent, loadedBytes, totalBytes, message })
+      },
+      (errorMessage: string | null): void => {
+        if (completed) return
+        completed = true
+        if (errorMessage != null && errorMessage.length > 0) {
+          emitProgress({ phase: 'error', percent: 0, loadedBytes: 0, totalBytes: 0, message: errorMessage })
+          initializedBase = ''
+          initializing = null
+          reject(new Error(errorMessage))
+        } else {
+          initialized = true
+          emitProgress({ phase: 'ready', percent: 100, loadedBytes: 0, totalBytes: 0, message: '引擎已就绪' })
+          resolve()
+        }
+      }) } catch (error) {
+      if (!completed) {
+        completed = true
+        initializedBase = ''
+        initializing = null
+        reject(error)
+      }
+    }
+  })
+  return initializing
+}
+
+export function onEditorEvent(callback: CollaboraEditorEventCallback): string {
+  const id = newId()
+  editorListeners.set(id, callback)
+  return id
+}
+
+export function offEditorEvent(listenerId: string): void {
+  editorListeners.delete(listenerId)
+}
+
+type NormalizedAddress = { address: string; error: string }
+
+function normalizeDocumentAddress(fileAddress: string): NormalizedAddress {
+  const address = fileAddress.trim()
+  if (address.length == 0) return { address: '', error: 'Word 文档地址不能为空' }
+  const colon = address.indexOf(':')
+  const slash = address.indexOf('/')
+  const scheme = colon > 0 && (slash < 0 || colon < slash) ? address.substring(0, colon).toLowerCase() : ''
+  if (scheme.length > 0 && scheme != 'http' && scheme != 'https' && scheme != 'file') {
+    return { address: '', error: 'UNSUPPORTED_SCHEME: ' + scheme }
+  }
+  const preparedAddress = scheme.length == 0 && !address.startsWith('/') ? UTSiOS.convert2AbsFullPath(address) : address
+  if (scheme.length == 0 && !preparedAddress.startsWith('/')) return { address: '', error: '本地文件路径无法转换为 iOS 绝对路径' }
+  return { address: preparedAddress, error: '' }
+}
+
+function openPreparedDocument(options: CollaboraOpenOptions): void {
+  const mode = options.mode ?? 'edit'
+  const author = options.userName ?? ''
+  editorOpen = false
+  nativeSessionOutstanding = true
+  try {
+    UTSiOS.try(bridge.openDocument(options.filePath, options.sourceUri ?? null, author, mode,
+      options.webOptions == null ? null : JSON.stringify(options.webOptions),
+      mode == 'revision' || options.enableTrackChanges == true,
+      (value: string): void => { emitEvent(eventFromJSON(value)) }))
+  } catch (error) {
+    nativeSessionOutstanding = false
+    console.error('Collabora native open failed', error)
+    emitEvent({ type: 'error', errorMsg: '原生编辑器打开失败' } as CollaboraEditorEvent)
+  }
+}
+
+/** 低层入口自行准备工作副本；三参数入口已准备副本时直接调用私有 openPreparedDocument。 */
+export function openDocument(options: CollaboraOpenOptions): void {
+  if (!initialized) { emitEvent({ type: 'error', errorMsg: '请先等待 initializeEngine 完成' } as CollaboraEditorEvent); return }
+  if (sessionActive || preparingDocument || nativeSessionOutstanding) { emitEvent({ type: 'error', errorMsg: '已有 Word 编辑会话尚未关闭' } as CollaboraEditorEvent); return }
+  const input = normalizeDocumentAddress(options.filePath)
+  if (input.error.length > 0) { emitEvent({ type: 'error', errorMsg: input.error } as CollaboraEditorEvent); return }
+  const mode = options.mode ?? 'edit'
+  const author = options.userName ?? ''
+  if (mode != 'edit' && mode != 'readonly' && mode != 'revision') { emitEvent({ type: 'error', errorMsg: '无效的打开模式' } as CollaboraEditorEvent); return }
+  if (mode == 'revision' && author.trim().length == 0) { emitEvent({ type: 'error', errorMsg: '修订模式需要作者姓名' } as CollaboraEditorEvent); return }
+  if (mode == 'revision' && options.enableTrackChanges == false) { emitEvent({ type: 'error', errorMsg: '修订模式不能禁用修订跟踪' } as CollaboraEditorEvent); return }
+  if (mode == 'readonly' && options.enableTrackChanges == true) { emitEvent({ type: 'error', errorMsg: '只读模式不能启用修订跟踪' } as CollaboraEditorEvent); return }
+  if ((options.sourceUri ?? '').length > 0) { emitEvent({ type: 'error', errorMsg: 'iOS 不支持 sourceUri 写回' } as CollaboraEditorEvent); return }
+  if (options.webOptions != null) {
+    const keys = UTSJSONObject.keys(options.webOptions)
+    if (keys.some((key: string): boolean => key != 'collaboraFinalView') ||
+        (keys.length > 0 && options.webOptions.getBoolean('collaboraFinalView') == null)) {
+      emitEvent({ type: 'error', errorMsg: 'webOptions 仅支持布尔 collaboraFinalView' } as CollaboraEditorEvent)
+      return
+    }
+  }
+  preparingDocument = true
+  prepareDocument(input.address).then((preparedUrl: string): void => {
+    preparingDocument = false
+    openPreparedDocument({ filePath: preparedUrl, sourceUri: options.sourceUri, userName: author, mode,
+      webOptions: options.webOptions, enableTrackChanges: mode == 'revision' || options.enableTrackChanges == true })
+  }).catch((error: any): void => {
+    preparingDocument = false
+    console.error('Collabora document preparation failed', error)
+    emitEvent({ type: 'error', errorMsg: (error as Error).message } as CollaboraEditorEvent)
+  })
+}
+
+function sendRequest(request: UTSJSONObject): string {
+  if (!editorOpen) { emitEvent({ type: 'error', errorMsg: '编辑器尚未就绪或已经关闭' } as CollaboraEditorEvent); return '' }
+  const requestId = request.getString('requestId') ?? ''
+  const serialized = JSON.stringify(request) ?? ''
+  if (serialized.length == 0) { emitEvent({ type: 'error', requestId, errorMsg: '编辑器命令无法序列化' } as CollaboraEditorEvent); return '' }
+  try { UTSiOS.try(bridge.sendCommand(serialized)) }
+  catch (error) {
+    console.error('Collabora native command failed', error)
+    emitEvent({ type: 'error', requestId, errorMsg: '原生编辑器命令发送失败' } as CollaboraEditorEvent)
+    return ''
+  }
+  // 返回值只表示已发送；真实完成结果由带 requestId 的事件确认。
+  return requestId
+}
+
+export function executeUnoCommand(command: string, args: UTSJSONObject = {}, force: boolean = false): string {
+  if (!command.startsWith('.uno:') || command.length <= 5) { emitEvent({ type: 'error', errorMsg: 'command 必须是有效的 .uno: 命令' } as CollaboraEditorEvent); return '' }
+  const requestId = newId()
+  return sendRequest({ action: 'command', requestId, command, args: args ?? {}, force: force == true })
+}
+
+export function insertText(value: string): string {
+  return executeUnoCommand('.uno:InsertText', { Text: { type: 'string', value } }, false)
+}
+
+export function replaceText(searchText: string, replacement: string): string {
+  if (searchText.length == 0) { emitEvent({ type: 'error', errorMsg: 'searchText 不能为空' } as CollaboraEditorEvent); return '' }
+  return executeUnoCommand('.uno:ExecuteSearch', {
+    'SearchItem.SearchString': { type: 'string', value: searchText },
+    'SearchItem.ReplaceString': { type: 'string', value: replacement },
+    'SearchItem.Backward': { type: 'boolean', value: false },
+    'SearchItem.SearchStartPointX': { type: 'long', value: 0 },
+    'SearchItem.SearchStartPointY': { type: 'long', value: 0 },
+    'SearchItem.Command': { type: 'long', value: 3 }
+  }, false)
+}
+
+export function saveDocument(): string {
+  const requestId = newId()
+  return sendRequest({ action: 'save', requestId })
+}
+
+export function closeDocument(): string {
+  const requestId = newId()
+  return sendRequest({ action: 'close', requestId, saveChanges: true })
+}
+
+function prepareDocument(address: string): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    bridge.prepareDocument(address, (fileUrl: string | null, errorMessage: string | null): void => {
+      if (errorMessage != null && errorMessage.length > 0) reject(new Error(errorMessage))
+      else if (fileUrl == null || fileUrl.length == 0) reject(new Error('原生层未返回可写文档副本'))
+      else resolve(fileUrl)
+    })
+  })
+}
+
+/** 返回可直接用于 uni.uploadFile files.uri 的本地绝对路径；未修改返回空串。 */
+export async function editDocument(fileAddress: string, mode: 'view' | 'edit' | 'review', userName: string): Promise<string> {
+  if (sessionActive || preparingDocument || nativeSessionOutstanding) throw new Error('已有 Word 编辑会话正在进行')
+  if (typeof fileAddress != 'string' || fileAddress.trim().length == 0) throw new Error('文件地址不能为空')
+  if (mode != 'view' && mode != 'edit' && mode != 'review') throw new Error('打开方式必须是 view、edit 或 review')
+  if (resourceBaseUrl.length == 0) throw new Error('请先配置 Collabora 资源前缀')
+  const input = normalizeDocumentAddress(fileAddress)
+  if (input.error.length > 0) throw new Error(input.error)
+  const author = typeof userName == 'string' ? userName.trim() : ''
+  const nativeMode: CollaboraOpenMode = mode == 'view' ? 'readonly' : mode == 'review' && author.length > 0 ? 'revision' : 'edit'
+  sessionActive = true
+  let listenerId = ''
+  let result = ''
+  try {
+    await initializeEngine(resourceBaseUrl)
+    const preparedUrl = await prepareDocument(input.address)
+    result = await new Promise<string>((resolve, reject) => {
+      let settled = false
+      let ready = false
+      let dirty = false
+      let saved = false
+      let saveFailed = false
+      let startupTimer = 0
+      const finish = (result: string, failure: string): void => {
+        if (settled) return
+        settled = true
+        clearTimeout(startupTimer)
+        offEditorEvent(listenerId)
+        listenerId = ''
+        if (failure.length > 0) reject(new Error(failure))
+        else resolve(result)
+      }
+      startupTimer = setTimeout((): void => { finish('', '编辑器启动超时；会话副本已保留以便恢复') }, 180000)
+      listenerId = onEditorEvent((event: CollaboraEditorEvent): void => {
+        const type = event.getString('type') ?? ''
+        if (type == 'ready') { ready = true; clearTimeout(startupTimer) }
+        else if (type == 'modifiedStatus') {
+          if (event.getBoolean('modified') == true) dirty = true
+          else if (event.getBoolean('modified') == false) dirty = false
+        } else if (type == 'saveCompleted') {
+          if (event.getBoolean('success') == true) {
+            saved = true
+            dirty = false
+            saveFailed = false
+          } else if (event.getString('result') == 'unmodified') {
+            dirty = false
+            saveFailed = false
+          } else {
+            saveFailed = true
+          }
+        } else if (type == 'error') {
+          finish('', event.getString('errorMsg') ?? '编辑器运行失败')
+        } else if (type == 'returned' || type == 'closed') {
+          if (event.getBoolean('dirty') == true) dirty = true
+          if (!ready) finish('', '编辑器未完成加载就已关闭')
+          else if (event.getBoolean('success') == false) finish('', event.getString('errorMsg') ?? '文档关闭失败')
+          else if (dirty || saveFailed) finish('', '文档仍有未确认保存的修改')
+          else {
+            const output = event.getString('outputPath') ?? ''
+            if (event.getBoolean('modified') == false) finish('', '')
+            else if (output.length > 0 && saved) {
+              if (!output.startsWith('file:///')) { finish('', '原生层返回的不是本地文件 URL'); return }
+              try {
+                const uploadPath = decodeURIComponent(output.substring(7)) ?? ''
+                if (!uploadPath.startsWith('/') || uploadPath.indexOf('\u0000') >= 0) finish('', '保存文件路径无效')
+                else finish(uploadPath, '')
+              } catch (error) { finish('', '保存文件 URL 解码失败') }
+            }
+            else if (output.length > 0) finish('', '原生层未确认保存成功')
+            else if (saved) finish('', '原生层确认保存成功但没有返回输出副本')
+            else finish('', '')
+          }
+        }
+      })
+      openPreparedDocument({ filePath: preparedUrl, userName: author, mode: nativeMode,
+        enableTrackChanges: nativeMode == 'revision', webOptions: { collaboraFinalView: true } })
+    })
+  } catch (error) {
+    if (listenerId.length > 0) offEditorEvent(listenerId)
+    sessionActive = false
+    throw error
+  }
+  if (listenerId.length > 0) offEditorEvent(listenerId)
+  sessionActive = false
+  return result
+}

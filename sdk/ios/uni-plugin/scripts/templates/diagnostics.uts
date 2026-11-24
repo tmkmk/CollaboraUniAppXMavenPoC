@@ -1,0 +1,12 @@
+// Copied into the isolated acceptance host only; never ship with the plug-in.
+export function copyOutputForAcceptance(outputPath: string): string {
+  return AcceptanceDiagnostics.copyOutput(outputPath)
+}
+
+export function readScenarioForAcceptance(): string {
+  return AcceptanceDiagnostics.readScenario()
+}
+
+export function writeResultForAcceptance(stage: string, mode: string, output: string, diagnostic: string, error: string, uploadStatus: string): string {
+  return AcceptanceDiagnostics.writeResult(stage, mode, output, diagnostic, error, uploadStatus)
+}

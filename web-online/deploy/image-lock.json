@@ -1,0 +1,9 @@
+{
+  "source": "docker.io/collabora/code:26.04.6.1.1",
+  "platform": "linux/amd64",
+  "manifestDigest": "sha256:e8a9caffcd91ded3f2415ac5461b52b516a209d27633db6aa2bfbeef8d681660",
+  "configDigest": "sha256:1c7d52e1015357baa73d4924510c05b767cbc0040a91d80881f4590c8610aa91",
+  "transportTarSha256": "951d1f3d6d553a4605dd4f7850d8b99abc7ad7d88f08aab0f5507eee0f88c3eb",
+  "localTag": "collabora-local/code:26.04.6.1.1",
+  "status": "Development validation image; not a claim of production support"
+}

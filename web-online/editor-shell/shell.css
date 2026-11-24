@@ -1,0 +1,1 @@
+html,body{margin:0;height:100%;font:16px sans-serif}header{display:flex;gap:.5rem;align-items:center;padding:.5rem}#save{width:2rem;height:2rem;padding:0;font-size:1.4rem;line-height:1}#status{flex:1}iframe{border:0;width:100%;height:calc(100% - 3rem)}
