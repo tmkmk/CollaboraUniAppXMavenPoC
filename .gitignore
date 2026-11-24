@@ -15,3 +15,5 @@ sdk/collabora-demo/bin/
 sdk/collabora-engine/*.orig
 sdk/collabora-engine/__pycache__/
 build/
+**/node_modules/
+**/*.pyc
