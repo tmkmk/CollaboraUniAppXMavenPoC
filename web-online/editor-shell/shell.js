@@ -20,6 +20,23 @@
   if (value && document.activeElement === frame) saveButton.focus();
  }
  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+ async function fitPageWidth() {
+  try {
+   let previous = '', stable = 0;
+   for (let i = 0; i < 40; i++) {
+    const win = frame.contentWindow;
+    const size = frame.clientWidth + 'x' + frame.clientHeight;
+    stable = size === previous && frame.clientWidth > 0 && frame.clientHeight > 0 ? stable + 1 : 0;
+    previous = size;
+    if (stable >= 3 && typeof win.app?.dispatcher?.dispatch === 'function' && win.app?.map?._docLayer && win.app?.activeDocument?.fileSize?.x > 0) {
+     win.app.dispatcher.dispatch('fitwidthzoom');
+     return;
+    }
+    await delay(100);
+   }
+   console.warn('Page width fitting unavailable');
+  } catch (error) { console.warn('Page width fitting failed', error); }
+ }
  async function api(route, body) {
   const response = await fetch('/collabora/app/' + route, {
    method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin',
@@ -138,10 +155,10 @@
   }
   if (msg.MessageId === 'App_LoadingStatus' && msg.Values?.Status === 'Document_Loaded' && !loaded) {
    loaded = true;
-   installToolbarStyle().then(() => {
+   installToolbarStyle().then(async () => {
     if (data.mode === 'review') configureReview();
     else if (data.mode === 'edit') configureEdit();
-    else { setFrozen(false); saveButton.disabled = false; status.textContent = '文档已加载'; }
+    else { await fitPageWidth(); setFrozen(false); saveButton.disabled = false; status.textContent = '文档已加载'; }
    }).catch(error => { status.textContent = error.message; });
   }
   // The editor's save response carries no request nonce and can belong to an
@@ -205,6 +222,7 @@
     status.textContent = '尚未确认保存，编辑会话已保留；请点击保存重试';
    }
    if (data.mode !== 'view' && reviewConfigured && state === 'editing' && !command) {
+    await fitPageWidth();
     startTracking(); setFrozen(false); saveButton.disabled = false;
     reviewConfigured = false; current = null; status.textContent = data.mode === 'review' ? '修订模式已就绪' : '编辑模式已就绪';
    }
